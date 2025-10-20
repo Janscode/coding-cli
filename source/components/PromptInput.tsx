@@ -22,7 +22,7 @@ export default function PromptInput() {
 						borderColor={'green'}
 						borderStyle={'single'}
 						width={'100%'}
-						height={14}
+						height={7}
 					>
 						<Text color="green">How can I help you? - </Text>
 						<TextInput
