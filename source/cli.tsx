@@ -19,11 +19,11 @@ const cli = meow(
 	{
 		importMeta: import.meta,
 		flags: {
-			name: {
+			key: {
 				type: 'string',
 			},
 		},
 	},
 );
 
-render(<App name={cli.flags.name} />);
+render(<App key={cli.flags.key} />);

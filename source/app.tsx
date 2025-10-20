@@ -1,14 +1,31 @@
-import React from 'react';
-import {Text} from 'ink';
+import React, {useState} from 'react';
+import {Box} from 'ink';
+import PromptInput from './components/PromptInput.js';
+import {PermissionModal} from './components/PermissionModal.js';
+import ChatHistory from './components/ChatHistory.js';
 
 type Props = {
-	name: string | undefined;
+	key: string | undefined;
 };
 
-export default function App({name = 'Stranger'}: Props) {
+export default function App({}: Props) {
+	useState(function stayAwake() {
+		setInterval(() => {}, 10000);
+	});
+
 	return (
-		<Text>
-			Hello, <Text color="green">{name}</Text>
-		</Text>
+		<Box flexDirection="column">
+			{/* <Box flexDirection="column">
+				{allChats.map((chat, idx) => (
+					<Box key={idx}>
+						<Text>{chat.content}</Text>
+						<Newline />
+					</Box>
+				))}
+			</Box> */}
+			<ChatHistory />
+			<PermissionModal />
+			<PromptInput />
+		</Box>
 	);
 }
