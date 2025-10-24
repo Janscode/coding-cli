@@ -53,3 +53,5 @@ $ coding-cli --help
     $ coding-cli --name=Jane
     Hello, Jane
 ```
+
+export your api key or declare it in .env using the name OPENAI_API_KEY
