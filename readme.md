@@ -55,3 +55,5 @@ $ coding-cli --help
 ```
 
 export your api key or declare it in .env using the name OPENAI_API_KEY
+
+I think the documentation at https://docs.langchain.com/oss/javascript/langchain/human-in-the-loop is out of date. (value should be values)

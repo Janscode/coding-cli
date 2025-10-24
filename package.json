@@ -5,25 +5,32 @@
 	"bin": "dist/cli.js",
 	"type": "module",
 	"engines": {
-		"node": ">=16"
+		"node": ">=25"
 	},
 	"scripts": {
 		"build": "tsc",
 		"dev": "tsc --watch",
-		"test": "prettier --check . && xo && ava"
+		"test": "prettier --check . && xo && ava",
+		"start-cli": "node dist/cli.js"
 	},
 	"files": [
 		"dist"
 	],
 	"dependencies": {
+		"@langchain/core": "^1.0.1",
+		"@langchain/langgraph": "^1.0.1",
+		"@langchain/openai": "^1.0.0",
+		"dotenv": "^17.2.3",
 		"ink": "^4.1.0",
 		"ink-text-input": "^5.0.1",
 		"langchain": "^1.0.1",
 		"meow": "^11.0.0",
-		"react": "^18.2.0"
+		"react": "^18.2.0",
+		"zod": "^4.1.12"
 	},
 	"devDependencies": {
 		"@sindresorhus/tsconfig": "^3.0.1",
+		"@types/dotenv": "^6.1.1",
 		"@types/react": "^18.0.32",
 		"@vdemedes/prettier-config": "^2.0.1",
 		"ava": "^5.2.0",
