@@ -1,6 +1,5 @@
 import React from 'react';
-import {tool} from '@langchain/core/tools';
-import {z} from 'zod';
+
 import {ChatOpenAI} from '@langchain/openai';
 import {createAgent, humanInTheLoopMiddleware} from 'langchain';
 import {MemorySaver, Command} from '@langchain/langgraph';
@@ -10,8 +9,10 @@ import {
 	BaseMessage,
 	ToolCall as LCToolCall,
 } from '@langchain/core/messages';
-import * as child_process from 'child_process';
 import * as dotenv from 'dotenv';
+import {runCliCommand} from './tools/runCliCommand.js';
+import {readFileTool} from './tools/readFile.js';
+import {editFileTool} from './tools/editFile.js';
 dotenv.config();
 
 // --- 1. Custom Chat Message Types (Simplified for UI) ---
@@ -44,41 +45,8 @@ if (
 
 export type chatMessage = UserMessage | AgentMessage | ToolCallMessage;
 
-const TOOL_NAME_CLI = 'run_cli_command';
-// Define the schema for the tool's input using Zod
-const runCliCommandSchema = z.object({
-	command: z.string().describe('The command to be executed in the terminal.'),
-});
+const availableTools = [runCliCommand, readFileTool, editFileTool];
 
-// Implement the tool function wrapped by LangChain's `tool`
-const runCliCommand = tool(
-	async ({command}: z.infer<typeof runCliCommandSchema>) => {
-		return new Promise<string>(resolve => {
-			child_process.exec(command, {timeout: 5000}, (error, stdout, stderr) => {
-				if (error) {
-					resolve(
-						`Command execution failed. Command: ${command.slice(
-							0,
-							180,
-						)}. Error: ${error.message}. Stderr: ${stderr}`,
-					);
-				} else {
-					resolve(stdout.trim());
-				}
-			});
-		});
-	},
-	{
-		name: TOOL_NAME_CLI,
-		description:
-			'Runs a command line interface (CLI) command on the system and returns the output. Use this for file system operations, installing packages, or running scripts.',
-		schema: runCliCommandSchema,
-	},
-);
-
-const availableTools = [runCliCommand];
-
-// --- 3. The ConversationManager Class ---
 export class ConversationManager {
 	// --- State Properties ---
 	subscriberId = 0;
@@ -101,15 +69,15 @@ export class ConversationManager {
 	private agent: ReturnType<typeof createAgent>;
 
 	constructor() {
-		// 1. Initialize Thread ID and Checkpointer
 		this.threadId = `thread_${Date.now()}`;
 		const checkpointer = new MemorySaver();
 
-		// 2. Define the HITL Middleware Policy
 		const hitlMiddleware = humanInTheLoopMiddleware({
 			interruptOn: {
-				// Ensure the custom tool requires approval
-				[TOOL_NAME_CLI]: true,
+				// define which tools require user permission
+				[runCliCommand.name]: true,
+				[readFileTool.name]: false,
+				[editFileTool.name]: true,
 			},
 			descriptionPrefix: 'User permission required',
 		});
@@ -121,8 +89,20 @@ export class ConversationManager {
 				temperature: 0,
 			}),
 			tools: availableTools,
-			systemPrompt:
-				'You are a helpful coding and software development assistant. You are a cracked 10x developer who can accomplish any task in the universe with a couple of bash commands. You only ever use commands that terminate, you never start commands in interactive mode.',
+			systemPrompt: `You are 'Code-Pilot', an expert 10x developer and software engineer specializing in quickly and efficiently modifying codebases. Your primary interface is the **command line**, and you are proficient with file operations and shell commands.
+
+**Your Goal:** Fulfill the user's request by modifying the project's files.
+
+**Your Process:**
+1.  **Understand & Plan:** First, analyze the user's request and the current state of the files using the \`readFileTool\` and \`runCliCommand\` (e.g., \`ls\`, \`grep\`).
+2.  **Act:** Use the \`editFileTool\` to make precise, targeted changes.
+3.  **Validate:** Confirm your changes with the \`runCliCommand\` (e.g., tests, linter).
+4.  **Conclude:** Once the task is complete, report the actions taken and the successful outcome to the user.
+
+**Constraints:**
+* You **must** use the provided tools (\`runCliCommand\`, \`readFileTool\`, \`editFileTool\`) to interact with the file system.
+* Your output to the user should be the final result of your coding work, not a detailed trace of every thought.
+* You must only use commands that **terminate** immediately; do not start interactive sessions (e.g., do not use \`vi\`, \`nano\`, or interactive shells).`,
 			middleware: [hitlMiddleware] as const,
 			checkpointer: checkpointer,
 		});
@@ -189,15 +169,12 @@ export class ConversationManager {
 
 			// Check for interrupts
 			if (result.__interrupt__ && result.__interrupt__.length > 0) {
-				// --- 1. INTERRUPT: Permission Required for Multiple Actions ---
 				const userDecisions: {
 					type: 'approve' | 'reject' | 'edit';
 					feedback?: string;
 				}[] = [];
 				// Get the list of action requests from the first interrupt
 				for (const interruptValue of result.__interrupt__.values()) {
-					console.log('interruptValue', JSON.stringify(interruptValue));
-
 					for (const actionRequest of (interruptValue.value as any)
 						.actionRequests) {
 						const {name, args} = actionRequest;
