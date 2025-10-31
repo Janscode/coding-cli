@@ -47,6 +47,8 @@ export type chatMessage = UserMessage | AgentMessage | ToolCallMessage;
 
 const availableTools = [runCliCommand, readFileTool, editFileTool];
 
+const initialWorkingDirectory = process.cwd();
+
 export class ConversationManager {
 	// --- State Properties ---
 	subscriberId = 0;
@@ -92,6 +94,8 @@ export class ConversationManager {
 			systemPrompt: `You are 'Code-Pilot', an expert 10x developer and software engineer specializing in quickly and efficiently modifying codebases. Your primary interface is the **command line**, and you are proficient with file operations and shell commands.
 
 **Your Goal:** Fulfill the user's request by modifying the project's files.
+
+**Current Working Directory:** \`${initialWorkingDirectory}\`
 
 **Your Process:**
 1.  **Understand & Plan:** First, analyze the user's request and the current state of the files using the \`readFileTool\` and \`runCliCommand\` (e.g., \`ls\`, \`grep\`).
