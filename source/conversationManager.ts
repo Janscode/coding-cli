@@ -217,7 +217,7 @@ export class ConversationManager {
 				}
 
 				// Resume the agent with ALL collected decisions using the explicit Command constructor
-				this.resumeAgent(
+				await this.resumeAgent(
 					new Command({
 						resume: {
 							decisions: userDecisions as {
@@ -273,6 +273,7 @@ export class ConversationManager {
 			const lcMessage = new HumanMessage(message);
 			await this.executeAgent(lcMessage);
 		} finally {
+			console.log('Setting waitingForPrompt to true again');
 			this.waitingForPrompt = true;
 			this.notifyWaitingForPromptSubscribers();
 		}
