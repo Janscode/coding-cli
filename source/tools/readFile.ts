@@ -35,9 +35,6 @@ const readFileSchema = z.object({
  */
 export const readFileTool = tool(
 	async ({absolute_path, offset, limit}: z.infer<typeof readFileSchema>) => {
-		console.log(
-			`readFileTool called with path: ${absolute_path}, offset: ${offset}, limit: ${limit}`,
-		);
 		// Use a safe maximum for full reads to prevent excessive context output.
 		const MAX_LINES_FOR_FULL_READ = 1000;
 
