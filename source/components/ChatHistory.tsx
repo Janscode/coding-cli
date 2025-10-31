@@ -30,7 +30,7 @@ export default function ChatHistory() {
 			case 'tool_call':
 			default:
 				// Blue Bubble: Aligned left, blue background, white text
-				backgroundColor = 'blue';
+				backgroundColor = 'orange';
 				textColor = 'white';
 				prefix = msg.type === 'agent' ? 'AGENT:' : 'TOOL:';
 				alignment = 'flex-end' as const; // Align to the right
