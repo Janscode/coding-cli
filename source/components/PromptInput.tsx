@@ -30,6 +30,7 @@ export default function PromptInput() {
 							value={pendingPrompt}
 							onChange={setPendingPrompt}
 							onSubmit={() => {
+					setPendingPrompt('');
 								conversationManager.sendMessage(pendingPrompt);
 							}}
 							placeholder="Start typing a prompt ..."

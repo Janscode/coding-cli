@@ -111,8 +111,8 @@ export class ConversationManager {
 			checkpointer: checkpointer,
 		});
 
-		this.waitingForPrompt = true;
-		this.notifyWaitingForPromptSubscribers();
+		// this.waitingForPrompt = true;
+		// this.notifyWaitingForPromptSubscribers();
 	}
 
 	// --- State Notifiers ---

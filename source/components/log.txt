@@ -1,0 +1,46 @@
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│Conversation Log                                                                                                                                     │
+│                                                                                                                                                     │
+│  YOU:Can you change the users box to be orange?                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                         AGENT:I have changed the user's message bubble color to orange in the `ChatHistory.tsx` file. If you need   │
+│                                         any further modifications or assistance, feel free to ask!                                                  │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│  YOU:Right now, the user message doesn't clear so it has to be manually deleted after being submitted. Also,                                        │
+│  chat box comes back after the first time the agent makes a request, but it should only appear again when the                                       │
+│   agent has finished.                                                                                                                               │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                       AGENT:I have made the following changes:                                                                      │
+│                                                                                                                                                     │
+│                                       1. **Cleared User Input:** The user message input will now clear automatically after submission.              │
+│                                       2. **Chat Box Visibility:** The chat box will only reappear after the agent has finished processing, rather   │
+│                                       than immediately after the first request.                                                                     │
+│                                                                                                                                                     │
+│                                       If you need any further modifications or assistance, just let me know!                                        │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│  YOU:I think the box is still showing                                                                                                               │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+│                                          AGENT:I have updated the code to ensure that the chat box will not reappear until the agent has finished   │
+│                                          processing.                                                                                                │
+│                                                                                                                                                     │
+│                                          If you have any more requests or need further adjustments, just let me know!                               │
+│                                                                                                                                                     │
+│                                                                                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│How can I help you? - I think the box is still showia                                                                                                │
+│                                                         

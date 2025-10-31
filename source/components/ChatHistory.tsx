@@ -21,7 +21,7 @@ export default function ChatHistory() {
 		switch (msg.type) {
 			case 'user':
 				// Grey Bubble: Aligned right, grey background, black text
-				backgroundColor = 'gray';
+				backgroundColor = 'orange';
 				textColor = 'black';
 				prefix = 'YOU:';
 				alignment = 'flex-start' as const; // Align to the left
